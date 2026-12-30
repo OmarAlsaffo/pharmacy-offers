@@ -2,85 +2,58 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b0f25">
 <title>عروض الصيدليات</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1218);--ink:light-dark(#12151c,#eef0f5);--mute:light-dark(#5a6170,#a3abba);--line:light-dark(#d9dce3,#303644);
---blue:light-dark(#1b3fc4,#17286b);--card:light-dark(#fff,#1b2130);--tag:#ffd84a;--bad:light-dark(#b3201a,#ff9b93)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,p,ul{margin:0;padding:0}h1{font-size:20px}h2{font-size:32px;line-height:1.2}
-button,input{font:inherit;color:inherit;min-height:44px;border-radius:9px}
-button{cursor:pointer;border:1px solid var(--line);background:none;padding:6px 16px}
-button.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-button:disabled{opacity:.5}
-input{width:100%;border:1px solid var(--line);background:var(--card);padding:6px 12px}
-:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}
-header input{flex:1 1 200px;max-width:460px;margin-inline-start:auto}
-#tabs{display:none}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100dvh - 70px)}
-section{padding:28px 24px 90px}
-#theirs{background:var(--blue);color:#fff}
-.top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
-.shop{font-size:18px;font-weight:700;margin:22px 0 8px}
-ul{list-style:none;display:grid;gap:10px}
-li{background:var(--card);color:var(--ink);border-radius:12px;padding:13px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px}
-#mine li{border:1px solid var(--line)}
-li b{font-size:17px;overflow-wrap:anywhere}li .p{font-weight:700;white-space:nowrap;text-align:end}
-li .m{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
-.tag{background:var(--tag);color:#12151c;font-weight:700;border-radius:6px;padding:0 9px;justify-self:end;align-self:start;max-width:46vw;overflow-wrap:anywhere}
-li .a{grid-column:1/-1;display:flex;gap:4px;margin:2px -10px -6px}
-li .a button{border:0;padding:4px 10px;text-decoration:underline;text-underline-offset:4px}
-form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
-label{font-size:14px;font-weight:500;grid-column:span 2}label.w{grid-column:1/-1}label input{margin-top:3px;font-size:16px;font-weight:400}
-form div{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.none{padding:26px 0;opacity:.85}.mute{color:var(--mute)}#state{padding:10px 24px;background:var(--tag);color:#12151c}
-#pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 16px;display:flex;gap:10px;align-items:center;z-index:3}
-#toast button{border:0;text-decoration:underline;padding:4px}
-@media(max-width:760px){
- main{grid-template-columns:minmax(0,1fr)}section{padding:20px 16px 90px}header{padding:12px 16px}h2{font-size:26px}
- #tabs{display:flex;width:100%;gap:8px}#tabs button{flex:1}#tabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
- body[data-tab=theirs] #mine,body[data-tab=mine] #theirs{display:none}
- label{grid-column:span 3}label.w{grid-column:1/-1}
-}
-#login{max-width:400px;margin:12vh auto;padding:0 20px}#login form{grid-template-columns:1fr;border:0;margin-top:18px}#login label{grid-column:1/-1}
-#code{direction:ltr;text-align:center;letter-spacing:.08em}
-#fr{margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}#fr h3{margin:0 0 4px;font-size:20px}#fr form{border:0;margin:12px 0 0;padding:0}
-#fr li{grid-template-columns:minmax(0,1fr) auto;align-items:center}#fr li .a{grid-column:auto;margin:0}
-#new{background:var(--tag);color:#12151c;border-radius:12px;padding:14px 16px;margin-top:12px}#new b{display:block;font-size:24px;direction:ltr;text-align:center;letter-spacing:.06em;user-select:all}
-#new button{border-color:#12151c}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232b0f25'/%3E%3Cg transform='rotate(45 16 16)'%3E%3Crect x='6' y='11' width='20' height='10' rx='5' fill='%23f2bfa8'/%3E%3Cpath d='M16 11h5a5 5 0 0 1 0 10h-5z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cexezwsiwabmdojnezgm.supabase.co" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
 </head>
 <body data-tab="theirs">
-<div id="login" hidden><h2>عروض الصيدليات</h2><p class="mute">اكتب الرمز الخاص بيك. يبقى محفوظ على هذا الجهاز.</p>
-<form id="lf"><label>الرمز<input id="code" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx"></label><div><button class="go">دخول</button></div></form></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-search"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g><g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+<g id="i-tag"><path d="M4 12.5V5a1 1 0 0 1 1-1h7.5L20 11.5 12.5 20z"/><circle cx="8.5" cy="8.5" r="1.2"/></g>
+<g id="i-box"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></g>
+<g id="i-people"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5.300a3.5 3.5 0 0 1 0 6.400M18 14.5c2 .8 3.200 2.700 3.5 5.5"/></g>
+<g id="i-user"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.7-4.300 3.5-6.5 7.5-6.5s6.800 2.200 7.5 6.5"/></g>
+</defs></svg>
+
+<div id="login" hidden><div class="gate">
+ <svg class="pill" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(45 60 60)"><rect x="12" y="38" width="96" height="44" rx="22" fill="#f2bfa8"/><path d="M60 38h26a22 22 0 0 1 0 44H60z" fill="#fff"/><path d="M30 48h52" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></g></svg>
+ <h1>عروض الصيدليات</h1><p>اكتب رمزك الخاص حتى تشوف العروض</p>
+ <form id="lf"><input id="code" required aria-label="الرمز الخاص" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx" maxlength="20"><p class="err" role="alert"></p><button class="go">دخول</button></form>
+</div></div>
+
 <div id="app" hidden>
-<header><h1>عروض الصيدليات</h1><input type="search" id="q" placeholder="دور على دواء" aria-label="دور على دواء">
-<div id="tabs"><button data-tab="theirs" aria-pressed="true">عروض أصدقائي</button><button data-tab="mine" aria-pressed="false">عروضي</button></div></header>
+<header>
+ <div class="bar"><h1 id="name"></h1>
+  <button class="ic" id="friends" aria-label="الأصدقاء والرموز" hidden><svg viewBox="0 0 24 24"><use href="#i-people"/></svg></button>
+  <button class="ic" id="acct" aria-label="حسابي"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></button></div>
+ <label class="find"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input type="search" id="q" placeholder="دور على دواء" aria-label="دور على دواء" autocomplete="off"></label>
+</header>
 <main>
-<section id="theirs"><div class="top"><h2 id="tt">عروض أصدقائي</h2></div><div id="tl"></div></section>
-<section id="mine">
- <div class="top"><h2>عروضي</h2><span><button id="ren"></button> <button id="out">خروج</button></span></div>
- <form id="add"><label class="w">الدواء<input id="n" required maxlength="100" autocomplete="off"></label>
-  <label>السعر (د.ع)<input id="p" inputmode="numeric" maxlength="14" autocomplete="off"></label>
-  <label>العرض<input id="b" maxlength="40" placeholder="10+2" autocomplete="off"></label>
-  <label>الإكسباير<input id="x" maxlength="20" placeholder="08/2027" autocomplete="off"></label>
-  <label class="w">ملاحظة (اختياري)<input id="t" maxlength="160" autocomplete="off"></label>
-  <div><button class="go" id="ab">إضافة العرض</button><button type="button" id="ac" hidden>إلغاء التعديل</button></div></form>
- <div id="ml"></div>
- <div id="fr" hidden><h3>منو يكدر يدخل</h3><p class="mute">كل شخص له رمز خاص. هذا القسم يطلع إلك فقط.</p>
-  <form id="ff"><label class="w">اسم صيدلية صديقك<input id="fn" required maxlength="60" autocomplete="off"></label><div><button class="go">إضافة وإنشاء رمز</button></div></form>
-  <div id="new" hidden></div><ul id="fl" style="margin-top:14px"></ul></div>
-</section>
-</main></div>
-<div id="toast" role="status" hidden><span></span></div>
+ <section id="theirs"><div class="top"><h2 id="tt"></h2><span id="tc" class="mute"></span></div><div id="chips"></div><div id="tl"></div></section>
+ <section id="mine"><div class="top"><h2>عروضي</h2><span id="mc" class="mute"></span><button class="go wide-only" data-add><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>عرض جديد</button></div><div id="ml"></div></section>
+</main>
+<nav><button data-tab="theirs" aria-pressed="true"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg>عروضهم</button>
+ <button class="fab" data-add aria-label="إضافة عرض"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+ <button data-tab="mine" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#i-box"/></svg>عروضي</button></nav>
+</div>
+
+<dialog id="sheet"><form id="add"><h2 id="st"></h2>
+ <label>الدواء<input id="n" required maxlength="100" autocomplete="off"></label>
+ <div class="two"><label>السعر (د.ع)<input id="p" inputmode="numeric" maxlength="14" autocomplete="off"></label>
+ <label>العرض<input id="b" maxlength="40" placeholder="10+2" autocomplete="off"></label></div>
+ <div class="two"><label>الإكسباير<input id="x" maxlength="20" placeholder="08/2027" autocomplete="off"></label>
+ <label>ملاحظة<input id="t" maxlength="160" autocomplete="off"></label></div>
+ <p class="err" role="alert"></p>
+ <div class="acts"><button class="go" id="ab"></button><button type="button" data-close>إغلاق</button><button type="button" id="del" class="bad">حذف</button></div></form></dialog>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"><span></span></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
