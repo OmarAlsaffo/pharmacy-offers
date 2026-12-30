@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>عروض الصيدليات</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1218);--ink:light-dark(#12151c,#eef0f5);--mute:light-dark(#5a6170,#a3abba);--line:light-dark(#d9dce3,#303644);
+--blue:light-dark(#1b3fc4,#17286b);--card:light-dark(#fff,#1b2130);--tag:#ffd84a;--bad:light-dark(#b3201a,#ff9b93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}h1{font-size:20px}h2{font-size:32px;line-height:1.2}
+button,input{font:inherit;color:inherit;min-height:44px;border-radius:9px}
+button{cursor:pointer;border:1px solid var(--line);background:none;padding:6px 16px}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+button:disabled{opacity:.5}
+input{width:100%;border:1px solid var(--line);background:var(--card);padding:6px 12px}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}
+header input{flex:1 1 200px;max-width:460px;margin-inline-start:auto}
+#tabs{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100dvh - 70px)}
+section{padding:28px 24px 90px}
+#theirs{background:var(--blue);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.shop{font-size:18px;font-weight:700;margin:22px 0 8px}
+ul{list-style:none;display:grid;gap:10px}
+li{background:var(--card);color:var(--ink);border-radius:12px;padding:13px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px}
+#mine li{border:1px solid var(--line)}
+li b{font-size:17px;overflow-wrap:anywhere}li .p{font-weight:700;white-space:nowrap;text-align:end}
+li .m{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.tag{background:var(--tag);color:#12151c;font-weight:700;border-radius:6px;padding:0 9px;justify-self:end;align-self:start;max-width:46vw;overflow-wrap:anywhere}
+li .a{grid-column:1/-1;display:flex;gap:4px;margin:2px -10px -6px}
+li .a button{border:0;padding:4px 10px;text-decoration:underline;text-underline-offset:4px}
+form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+label{font-size:14px;font-weight:500;grid-column:span 2}label.w{grid-column:1/-1}label input{margin-top:3px;font-size:16px;font-weight:400}
+form div{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.none{padding:26px 0;opacity:.85}.mute{color:var(--mute)}#state{padding:10px 24px;background:var(--tag);color:#12151c}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 16px;display:flex;gap:10px;align-items:center;z-index:3}
+#toast button{border:0;text-decoration:underline;padding:4px}
+@media(max-width:760px){
+ main{grid-template-columns:minmax(0,1fr)}section{padding:20px 16px 90px}header{padding:12px 16px}h2{font-size:26px}
+ #tabs{display:flex;width:100%;gap:8px}#tabs button{flex:1}#tabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+ body[data-tab=theirs] #mine,body[data-tab=mine] #theirs{display:none}
+ label{grid-column:span 3}label.w{grid-column:1/-1}
+}
+#login{max-width:400px;margin:12vh auto;padding:0 20px}#login form{grid-template-columns:1fr;border:0;margin-top:18px}#login label{grid-column:1/-1}
+#code{direction:ltr;text-align:center;letter-spacing:.08em}
+#fr{margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}#fr h3{margin:0 0 4px;font-size:20px}#fr form{border:0;margin:12px 0 0;padding:0}
+#fr li{grid-template-columns:minmax(0,1fr) auto;align-items:center}#fr li .a{grid-column:auto;margin:0}
+#new{background:var(--tag);color:#12151c;border-radius:12px;padding:14px 16px;margin-top:12px}#new b{display:block;font-size:24px;direction:ltr;text-align:center;letter-spacing:.06em;user-select:all}
+#new button{border-color:#12151c}
+</style>
+</head>
+<body data-tab="theirs">
+<div id="login" hidden><h2>عروض الصيدليات</h2><p class="mute">اكتب الرمز الخاص بيك. يبقى محفوظ على هذا الجهاز.</p>
+<form id="lf"><label>الرمز<input id="code" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx"></label><div><button class="go">دخول</button></div></form></div>
+<div id="app" hidden>
+<header><h1>عروض الصيدليات</h1><input type="search" id="q" placeholder="دور على دواء" aria-label="دور على دواء">
+<div id="tabs"><button data-tab="theirs" aria-pressed="true">عروض أصدقائي</button><button data-tab="mine" aria-pressed="false">عروضي</button></div></header>
+<main>
+<section id="theirs"><div class="top"><h2 id="tt">عروض أصدقائي</h2></div><div id="tl"></div></section>
+<section id="mine">
+ <div class="top"><h2>عروضي</h2><span><button id="ren"></button> <button id="out">خروج</button></span></div>
+ <form id="add"><label class="w">الدواء<input id="n" required maxlength="100" autocomplete="off"></label>
+  <label>السعر (د.ع)<input id="p" inputmode="numeric" maxlength="14" autocomplete="off"></label>
+  <label>العرض<input id="b" maxlength="40" placeholder="10+2" autocomplete="off"></label>
+  <label>الإكسباير<input id="x" maxlength="20" placeholder="08/2027" autocomplete="off"></label>
+  <label class="w">ملاحظة (اختياري)<input id="t" maxlength="160" autocomplete="off"></label>
+  <div><button class="go" id="ab">إضافة العرض</button><button type="button" id="ac" hidden>إلغاء التعديل</button></div></form>
+ <div id="ml"></div>
+ <div id="fr" hidden><h3>منو يكدر يدخل</h3><p class="mute">كل شخص له رمز خاص. هذا القسم يطلع إلك فقط.</p>
+  <form id="ff"><label class="w">اسم صيدلية صديقك<input id="fn" required maxlength="60" autocomplete="off"></label><div><button class="go">إضافة وإنشاء رمز</button></div></form>
+  <div id="new" hidden></div><ul id="fl" style="margin-top:14px"></ul></div>
+</section>
+</main></div>
+<div id="toast" role="status" hidden><span></span></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
