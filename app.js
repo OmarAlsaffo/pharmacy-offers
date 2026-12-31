@@ -4,7 +4,7 @@ const latin = (s) => String(s).replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 0x66
 const norm = (s) => latin(s ?? '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
 const F = ['n', 'p', 'b', 'x', 't'], sheet = $('sheet'), dlg = $('dlg');
-let code = store.get('code') || '', data = null, last = '', ed = null, only = '', busy = 0, seq = 0, timer;
+let code = store.get('code') || '', data = null, last = '', ed = null, sort = store.get('sort') || 'az', busy = 0, seq = 0, timer;
 
 const MSG = { bad_code: 'الرمز غلط أو ملغي', full: 'وصلت للحد الأعلى من العروض. احذف القديم', not_found: 'هذا العرض انحذف', not_owner: 'ما عندك صلاحية' };
 async function rpc(fn, args = {}) {
@@ -22,8 +22,8 @@ async function rpc(fn, args = {}) {
 }
 function toast(m) { clearTimeout(timer); $('toast').firstElementChild.textContent = m; $('toast').classList.add('on'); timer = setTimeout(() => $('toast').classList.remove('on'), 3000); }
 function logout() {
-  code = ''; data = null; last = ''; only = ''; seq++; store.del('code'); store.del('board');
-  sheet.close(); dlg.close(); dlg.textContent = $('tl').textContent = $('ml').textContent = $('chips').textContent = $('name').textContent = $('tt').textContent = ''; $('q').value = '';
+  code = ''; data = null; last = ''; seq++; store.del('code'); store.del('board');
+  sheet.close(); dlg.close(); dlg.textContent = $('tl').textContent = $('ml').textContent = $('name').textContent = $('names').textContent = ''; $('q').value = '';
   $('app').hidden = true; $('login').hidden = false;
 }
 function show(d) { data = d; $('login').hidden = true; $('app').hidden = false; draw(); }
@@ -45,22 +45,30 @@ async function change(next, fn, args, done) {
 }
 
 const hit = (o, w) => { const h = norm(`${o.n} ${o.b} ${o.t}`); return w.every((x) => h.includes(x)); };
-const line = (o, own, shop) => {
-  const inner = `<b><bdi>${esc(o.n)}</bdi></b><span class="p">${typeof o.p === 'number' ? `${o.p.toLocaleString('en-US')} <small>د.ع</small>` : ''}</span>
-<span class="m">${[shop && esc(shop), o.x && `إكسباير <bdi>${esc(o.x)}</bdi>`, o.t && esc(o.t)].filter(Boolean).join(' · ')}</span>${o.b ? `<span class="tag"><bdi>${esc(o.b)}</bdi></span>` : ''}`;
-  return `<li>${own ? `<button class="row" data-ed="${esc(o.id)}" aria-label="تعديل ${esc(o.n)}">${inner}</button>` : `<div class="row">${inner}</div>`}</li>`;
-};
-const box = (rows, empty) => (rows.length ? `<ul class="list">${rows.join('')}</ul>` : `<div class="none">${empty}</div>`);
+const price = (o) => (typeof o.p === 'number' ? `${o.p.toLocaleString('en-US')} <small>د.ع</small>` : '');
+const tag = (o) => (o.b ? `<span class="tag"><bdi>${esc(o.b)}</bdi></span>` : '');
+const info = (o) => [o.x && `إكسباير <bdi>${esc(o.x)}</bdi>`, o.t && esc(o.t)].filter(Boolean).join(' · ');
+const row = (o) => `<li><button class="row" data-ed="${esc(o.id)}" aria-label="تعديل ${esc(o.n)}"><b><bdi>${esc(o.n)}</bdi></b><span class="p">${price(o)}</span><span class="m">${info(o)}</span>${tag(o)}</button></li>`;
+const none = (h) => `<div class="none">${h}</div>`;
+const az = new Intl.Collator(['en', 'ar'], { sensitivity: 'base', numeric: true }).compare, cost = (o) => o.p ?? Infinity;
+// نفس الدواء من أكثر من صيدلية يطلع بكارت واحد، والأرخص أول
+function byDrug(offers) {
+  const m = new Map();
+  offers.forEach((o, i) => { const k = norm(o.n).replace(/[\s\-_.]+/g, ''); if (!m.has(k)) m.set(k, { name: o.n, at: i, list: [] }); m.get(k).list.push(o); });
+  const g = [...m.values()];
+  for (const d of g) d.list.sort((a, b) => cost(a) - cost(b) || 0);
+  return g.sort((a, b) => (sort === 'new' ? a.at - b.at : (sort === 'price' && cost(a.list[0]) - cost(b.list[0])) || az(a.name, b.name)));
+}
 function draw() {
-  const names = new Map(data.shops.map((s) => [s.id, s.name])), others = data.shops.filter((s) => s.id !== data.me), w = norm($('q').value).trim().split(/\s+/);
-  if (!others.some((s) => s.id === only)) only = '';
-  const found = data.offers.filter((o) => hit(o, w)), mine = found.filter((o) => o.shop === data.me), th = found.filter((o) => o.shop !== data.me && (!only || o.shop === only)), q = $('q').value.trim();
+  const names = new Map(data.shops.map((s) => [s.id, s.name])), q = $('q').value.trim(), w = norm(q).split(/\s+/);
+  const found = data.offers.filter((o) => hit(o, w)), drugs = byDrug(found), mine = found.filter((o) => o.shop === data.me).sort((a, b) => az(a.n, b.n));
   $('name').textContent = names.get(data.me) || ''; $('friends').hidden = !data.owner;
-  $('tt').textContent = others.length === 1 ? 'عروض ' + others[0].name : 'عروض أصدقائي';
-  $('tc').textContent = th.length || ''; $('mc').textContent = mine.length || '';
-  $('chips').innerHTML = others.length > 1 ? [['', 'الكل'], ...others.map((s) => [s.id, s.name])].map(([id, n]) => `<button data-only="${esc(id)}" aria-pressed="${id === only}">${esc(n)}</button>`).join('') : '';
-  $('tl').innerHTML = box(th.map((o) => line(o, false, others.length > 1 && !only ? names.get(o.shop) : '')), q ? 'ماكو عرض عندهم بهذا الاسم' : !others.length && data.owner ? '<p>بعدك ما ضفت أصدقاء</p><button class="go" data-friends>إضافة صديق</button>' : 'ماكو عروض بعد. أول ما يضيف صديقك تطلع هنا.');
-  $('ml').innerHTML = box(mine.map((o) => line(o, true)), q ? 'ماكو عرض عندك بهذا الاسم' : '<p>بعدك ما ضفت عروض</p><button class="go" data-add>إضافة أول عرض</button>');
+  $('tc').textContent = drugs.length || ''; $('mc').textContent = mine.length || '';
+  $('sort').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sort === sort));
+  $('names').innerHTML = [...new Set(data.offers.map((o) => o.n))].map((n) => `<option value="${esc(n)}">`).join('');
+  $('tl').innerHTML = drugs.length ? `<ul class="drugs">${drugs.map((d) => `<li class="drug"><h3><bdi>${esc(d.name)}</bdi></h3>${d.list.map((o) => `<div class="offer"><span class="from${o.shop === data.me ? ' me' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shop"/></svg>${esc(names.get(o.shop))}</span><span class="p">${price(o)}</span><span class="m">${info(o)}</span>${tag(o)}</div>`).join('')}</li>`).join('')}</ul>`
+    : none(q ? 'ماكو دواء بهذا الاسم' : '<p>ماكو عروض بعد</p><button class="go" data-add>إضافة أول عرض</button>');
+  $('ml').innerHTML = mine.length ? `<ul class="list">${mine.map(row).join('')}</ul>` : none(q ? 'ماكو عرض عندك بهذا الاسم' : '<p>بعدك ما ضفت عروض</p><button class="go" data-add>إضافة أول عرض</button>');
 }
 function edit(o) {
   ed = o?.id || null;
@@ -116,7 +124,7 @@ document.addEventListener('click', (e) => {
   if ('add' in d) edit();
   if ('friends' in d) friends();
   if ('close' in d) b.closest('dialog').close();
-  if ('only' in d) { only = d.only; draw(); }
+  if (d.sort) { sort = d.sort; store.set('sort', sort); draw(); }
   if (d.ed && d.ed !== 'new') { const o = data.offers.find((x) => x.id === d.ed); if (o) edit(o); }
   if (d.reset) { const s = shop(d.reset); if (s) ask('رمز جديد إلى ' + s.name, '<p class="mute">الرمز القديم يتوقف مباشرة.</p>', 'إنشاء رمز جديد', async () => showCode(s.name, await rpc('reset_code', { id: s.id })), true); }
   if (d.rm) { const s = shop(d.rm); if (s) ask(`إلغاء ${s.name}؟`, '<p class="mute">رمزه يتوقف وعروضه تنحذف نهائياً.</p>', 'إلغاء الصديق', async () => { await rpc('remove_friend', { id: s.id }); await load(); friends(); }, true); }
